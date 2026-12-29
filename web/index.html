@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HUSS HUSS Detector — Dab Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="stage" id="stage">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- Top-left status HUD (matching the video) -->
+      <div class="hud-card hud-top-left">
+        <div class="hud-title">DAB TRACKING</div>
+        <div class="hud-stats" id="statsText">
+          DABS 00 &nbsp;/&nbsp; HALF 00 &nbsp;/&nbsp; BEST 0.0 SHOULDERS/S
+        </div>
+      </div>
+
+      <!-- Top-right FPS & Audio badge -->
+      <div class="hud-card hud-top-right" id="fpsBadge">
+        0.0 FPS &nbsp;|&nbsp; SFX ON
+      </div>
+
+      <!-- Bottom-left speed gauge -->
+      <div class="hud-card hud-bottom-left">
+        <div class="speed-header">
+          <span>HAND SPEED</span>
+          <span id="speedValue">0.0 / 2.6</span>
+        </div>
+        <div class="speed-track">
+          <div class="speed-fill" id="speedFill"></div>
+          <div class="speed-tick tick-half" title="Half Dab threshold"></div>
+          <div class="speed-tick tick-full" title="Full Dab threshold"></div>
+        </div>
+        <div class="speed-footer" id="statusText">READY &nbsp;/&nbsp; CLICK START</div>
+      </div>
+
+      <!-- Bottom-right quick controls -->
+      <div class="controls">
+        <button id="toggleBtn" class="btn btn-primary">Start Camera</button>
+        <button id="soundBtn" class="btn" title="Toggle Sound (S)">SFX: ON</button>
+        <button id="resetBtn" class="btn" title="Reset Counters (R)">Reset</button>
+      </div>
+
+      <!-- Initial overlay before camera starts -->
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-box">
+          <h1>HUSS HUSS Detector</h1>
+          <p>เปิดกล้องแล้วทำท่า Dab หรือสะบัดแขนซ้าย-ขวา<br />เสียงจะสลับ 1 ↔ 2 ตามแขนที่คุณยกอัตโนมัติ</p>
+          <button id="overlayStartBtn" class="btn btn-primary btn-lg">เปิดกล้องเริ่มเล่น</button>
+          <div class="loading-msg" id="loadingMsg"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
